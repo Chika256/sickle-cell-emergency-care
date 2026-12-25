@@ -1,8 +1,9 @@
 # Findings
 
-These figures count hospital stays in England, not people. One person can be admitted several times.
+Findings 1 to 5 count hospital stays in England, not people. One person can be admitted several times.
 Years are financial years, from April to March. Every figure has sickle cell disorder (ICD-10 code D57)
-as the main diagnosis. This is a data project, not medical advice.
+as the main diagnosis. Finding 6 uses hospital reviews instead. This is a data project, not medical
+advice.
 
 ## 1. Admissions more than doubled, and most of the rise was planned care
 
@@ -65,11 +66,31 @@ the same as the study, but that window leaves out most of 2022. I treat the matc
 Source: [Sickle cell comparative review to inform policy](https://nhsrho.org/wp-content/uploads/2025/06/SICKLE-CELL-COMPARATIVE-REPORT-.pdf),
 June 2025, pages 15, 16 and 36.
 
-## What the care standard says
+## 6. Many hospitals miss the 30-minute standard for pain relief
 
 [NICE guideline CG143](https://www.nice.org.uk/guidance/CG143/chapter/recommendations) says hospitals should
-treat an acute painful sickle cell episode as a medical emergency and offer pain relief within 30 minutes of
-arrival. It is a hospital guideline and does not set ambulance timings.
+offer pain relief within 30 minutes of arrival. No national figure shows how often this happens, but reviewers
+from the UK Forum for Haemoglobin Disorders often quote each hospital's own check. I searched all 28 reports
+from their 2023 to 2025 visits and found 31 results that could be compared, from 22 NHS trusts.
 
-**The public data cannot show whether this standard is met.** It holds no treatment times. It also cannot
-show how many people were admitted, their ethnic group, or what happened before they reached hospital.
+- In 16 of the 31, half of patients or fewer got pain relief in time. In 9, it was a quarter or fewer.
+- Only 4 were above three-quarters.
+- At North Middlesex, adults treated in time rose from 40% to 68% during 2024.
+- At Sandwell and West Birmingham, 98% were treated in time at its sickle cell centre, against 38% in its
+  emergency department. At Sheffield Children's in 2018 the ward was slower: 47%, against 83%.
+
+**Limit:** these are small local checks done in different ways, so I count them in wide bands and do not rank or
+average them. Most have no stated date. Two reports, for Leeds and Newcastle, give the same pair of figures,
+which could be a copying error. Leaving either one out does not change the finding.
+
+Source: [UK Forum for Haemoglobin Disorders, peer reviews](https://haemoglobin.org.uk/home/quality/peer-review-2024-25/).
+[pain_relief.csv](data/published/pain_relief.csv) gives the report page and wording behind every figure.
+
+## What the care standard does not cover
+
+The NICE guideline is for hospitals and does not set ambulance timings. I found no published figures from recent
+years on how quickly ambulance crews give pain relief. The page summarises what 53 people told the
+[Sickle Cell Society](https://www.sicklecellsociety.org/wp-content/uploads/2026/06/Sickle-cell-London-Ambulance-Service-report-final.pdf)
+about London Ambulance Service in 2024. Those are personal accounts, not a survey.
+
+The admission files also cannot show how many people were admitted, or their ethnic group.

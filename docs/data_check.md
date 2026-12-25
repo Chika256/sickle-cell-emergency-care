@@ -36,3 +36,29 @@ NHS England does publish ethnic group, but in a separate table that is not split
   project uses the corrected ones.
 - **Regular attenders are left out.** NHS England counts ordinary admissions and day cases, but not people
   who attend regularly for a day or a night.
+
+# What the hospital reviews contain
+
+The UK Forum for Haemoglobin Disorders published 28 hospital reports from visits between October 2023 and
+September 2025. I searched each one for results on pain relief within 30 minutes.
+
+| Result | Number |
+|---|---|
+| Used in the chart | 31, from 22 trusts |
+| Used only to compare two routes in one hospital | 4 |
+| Found but left out | 4 |
+| Trusts with no usable result | 6: Alder Hey, Barts, Homerton, King's, Oxford and St George's |
+
+## Choices
+
+- Where a report gives several results over time, I used the latest.
+- The chart uses bands of 25 points. The checks are too small and too different to rank or average.
+- **Left out:** Leicester adults (a range too wide for one band), Manchester adults (counts pain relief offered,
+  not given), London North West adults (reviewers said the figure was wrong) and Homerton (unfinished).
+
+## Doubts to know about
+
+- **Leeds and Newcastle** both report 53%, up from 38%, in almost the same words. One may be a copying error.
+- **Southampton children:** the report gives 25% of six patients, which is not possible exactly.
+- **Lewisham and Greenwich:** the report says "timely pain relief" and does not repeat the 30 minutes.
+- **Barking, Havering and Redbridge children:** two pages give slightly different figures, 56.6% and 56.8%.

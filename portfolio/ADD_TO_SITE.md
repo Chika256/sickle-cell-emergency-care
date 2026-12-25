@@ -1,0 +1,3 @@
+- `portfolio/sickle-cell-emergency-care.md` -> `Chika256.github.io/src/content/projects/sickle-cell-emergency-care.md`
+- `portfolio/sickle-cell-emergency-care.png` -> `Chika256.github.io/src/assets/projects/sickle-cell-emergency-care.png`
+- then commit and push the portfolio repo.

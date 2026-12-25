@@ -63,6 +63,10 @@ def test_page_carries_the_required_cautions():
         "does not set ambulance timings",
         "does not compare the quality of care",
         "cannot show admissions for sickle cell disorder by ethnic group",
+        "There is no national figure",
+        "This is not a league table",
+        "does not prove which is better",
+        "not a survey",
     ):
         assert phrase in page
 

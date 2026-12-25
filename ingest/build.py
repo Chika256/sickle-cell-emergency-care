@@ -15,6 +15,9 @@ import duckdb
 FIRST, LAST = "2012-13", "2025-26"
 # Imperial College London and NHS Race and Health Observatory, June 2025, pages 15, 16 and 36.
 STUDY = {"first": 30_194, "last": 42_934}
+# Sickle Cell Society, July 2024, pages 4, 5 and 17 as printed.
+AMBULANCE = {"calls": 5_700, "people": 53, "target_minutes": 18}
+ED = "Emergency department"
 SITE = Path("site")
 
 
@@ -56,6 +59,12 @@ def chart_data(con: duckdb.DuckDBPyConnection) -> dict:
             f"""SELECT code, decile, episodes, round(share, 4) AS share
             FROM deprivation WHERE year = '{LAST}' ORDER BY code, decile""",
         ),
+        "audits": rows(
+            con,
+            """SELECT trust, patients, shown, band, audit_period AS period,
+                coalesce(note, '') AS note, url || '#page=' || page AS source
+            FROM pain_relief_bands ORDER BY patients, band, high, trust""",
+        ),
     }
 
 
@@ -89,6 +98,12 @@ def facts(con: duckdb.DuckDBPyConnection) -> dict[str, str]:
         row["code"]: row["mean_age"]
         for row in rows(con, f"SELECT code, mean_age FROM yearly WHERE year = '{LAST}'")
     }
+    audits = rows(con, "SELECT trust_name, high, low, band FROM pain_relief_bands")
+    route = {
+        (row["trust"], row["patients"], row["route"]): row["shown"]
+        for row in rows(con, "SELECT * FROM pain_relief")
+    }
+    reviews = rows(con, "SELECT * FROM reviews")
     rise = last["admissions"] - first["admissions"]
     count = "{:,.0f}".format
     return {
@@ -133,6 +148,23 @@ def facts(con: duckdb.DuckDBPyConnection) -> dict[str, str]:
         "all_mean_age": f"{mean_age['ALL']:.0f}",
         "deprived_share": f"{100 * deprived['D57']:.0f}%",
         "deprived_share_all": f"{100 * deprived['ALL']:.0f}%",
+        "reviews": str(len(reviews)),
+        "audits": str(len(audits)),
+        "audit_trusts": str(len({row["trust_name"] for row in audits})),
+        "audits_quarter": str(sum(row["band"] == 1 for row in audits)),
+        "audits_half": str(sum(row["band"] <= 2 for row in audits)),
+        "audits_over_75": str(sum(row["band"] == 4 for row in audits)),
+        "improved_from": "40%",  # North Middlesex, January to March 2024, same page as below
+        "improved_to": route["North Middlesex", "Adults", ED],
+        "sandwell_direct": route["Sandwell and West Birmingham", "Adults", "Sickle cell centre"],
+        "sandwell_ed": route["Sandwell and West Birmingham", "Adults", ED],
+        "imperial_direct": route["Imperial College Healthcare", "Adults", "Direct-access unit"],
+        "imperial_ed": route["Imperial College Healthcare", "Adults", ED],
+        "sheffield_ward": route["Sheffield Children's", "Children", "Ward"],
+        "sheffield_ed": route["Sheffield Children's", "Children", ED],
+        "ambulance_calls": count(AMBULANCE["calls"]),
+        "ambulance_people": str(AMBULANCE["people"]),
+        "ambulance_target": str(AMBULANCE["target_minutes"]),
     }
 
 

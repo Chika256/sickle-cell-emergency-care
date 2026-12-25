@@ -39,6 +39,7 @@ body {
 header { background: var(--band); padding-block: 3.5rem 2.5rem; }
 main { padding-bottom: 4rem; }
 section { margin-top: 4rem; }
+.after-figure { margin-top: 2rem; }
 h1 { font-size: clamp(2rem, 6vw, 3.1rem); line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 1rem; text-wrap: balance; }
 h2 { font-size: 1.6rem; line-height: 1.25; letter-spacing: -0.01em; margin: 0 0 0.75rem; text-wrap: balance; }
 h3 { font-size: 1rem; margin: 0 0 0.5rem; }
@@ -74,6 +75,9 @@ table { border-collapse: collapse; width: 100%; font-size: 0.95rem; font-variant
 th, td { text-align: right; padding: 0.45rem 0 0.45rem 1rem; border-bottom: 1px solid var(--rule); }
 th:first-child, td:first-child { text-align: left; padding-left: 0; }
 th { font-weight: 600; vertical-align: bottom; }
+#audits-table :is(th, td) { text-align: left; vertical-align: top; }
+#audits-table td:nth-child(5) { min-width: 14rem; }
+#audits-table td:last-child { white-space: nowrap; }
 details { margin-top: 1rem; font-size: 0.95rem; }
 summary { cursor: pointer; color: var(--link); width: fit-content; }
 details .scroll { margin-top: 0.5rem; }

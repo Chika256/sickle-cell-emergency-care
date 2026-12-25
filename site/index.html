@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sickle cell emergencies in England</title>
-<meta name="description" content="How hospital admissions for sickle cell disorder in England changed from 2012‑13 to 2025‑26, and what the care standard says.">
+<meta name="description" content="How hospital admissions for sickle cell disorder in England changed from 2012‑13 to 2025‑26, and how often people get pain relief on time.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -13,12 +13,15 @@
   <div class="column">
     <h1>Sickle cell emergencies in England</h1>
     <p class="lead">Hospital admissions for sickle cell disorder more than doubled in 13 years. Most of
-    the rise was planned care, but emergencies rose too, and faster than for patients overall.</p>
+    the rise was planned care, but emergencies rose too. Hospital checks show that many people still wait
+    too long for pain relief.</p>
     <dl class="figures">
       <div><dt>All admissions</dt><dd>+109%</dd>
         <dd class="detail">18,972 in 2012‑13, 39,705 in 2025‑26</dd></div>
       <div><dt>Emergency admissions</dt><dd>+35%</dd>
         <dd class="detail">11,103 in 2012‑13, 14,972 in 2025‑26</dd></div>
+      <div><dt>Slow pain relief</dt><dd>16 of 31</dd>
+        <dd class="detail">hospital checks found that half of patients or fewer got it within 30 minutes</dd></div>
     </dl>
     <p class="notice">This is a data project, not medical advice. If you think you are having a sickle
     cell crisis and have severe pain, trouble breathing or are being sick, call 999.</p>
@@ -70,11 +73,11 @@
   admissions rose 35% for sickle cell disorder and 23% for all
   patients. That gap is new: before 2024‑25, the sickle cell line for emergencies ran below the line for
   all patients.</p>
-  <p>Cystic fibrosis is another serious inherited condition. Its admissions halved in 2020‑21 and did
-  not recover. That was the first year of the pandemic, and also when
+  <p>Cystic fibrosis, another serious inherited condition, went the other way. Its admissions halved in
+  2020‑21, the first year of the pandemic and also when
   <a href="https://www.england.nhs.uk/2020/08/landmark-nhs-deal-to-open-up-access-to-life-changing-cystic-fibrosis-drug/">the
-  NHS began offering the drug Kaftrio</a>. This data cannot separate the two.</p>
-  <p>The conditions differ, so this compares trends. It does not compare the quality of care.</p>
+  NHS began offering the drug Kaftrio</a>. This compares trends. It does not compare the quality of
+  care.</p>
 </section>
 <figure class="wide">
   <figcaption><strong>Change in admissions since 2012‑13</strong>
@@ -99,17 +102,12 @@
       <tr><td>This project, 2013‑14 to 2022‑23</td><td>18,789</td><td>29,686</td><td>+58%</td></tr>
     </tbody>
   </table></div>
-  <p>Both show a large rise, but they do not count the same thing:</p>
-  <ul>
-    <li><strong>Visits.</strong> The study includes people who come in regularly for a day or a night of
-    treatment. NHS England's yearly tables leave those visits out, which probably explains most of the
-    difference in size.</li>
-    <li><strong>Years.</strong> The study uses calendar years. The tables run from April to March, so
-    2022 falls across two of them. One of my windows also gives 42%, but it leaves out
-    most of 2022, so it does not confirm the study's figure.</li>
-    <li><strong>Recording.</strong> If hospitals began recording some regular visits as day cases, the
-    yearly tables would rise faster than the study. I cannot test that here.</li>
-  </ul>
+  <p>Both show a large rise, but they do not count the same thing. The study uses calendar years, and
+  includes people who come in regularly for a day or night of treatment. NHS England's yearly tables leave
+  those visits out. One of my date ranges also gives 42%, but it leaves out most of 2022, so
+  I treat that as a coincidence.
+  <a href="https://github.com/Chika256/sickle-cell-emergency-care/blob/main/FINDINGS.md">The findings
+  file</a> explains more.</p>
 </section>
 
 <section class="column">
@@ -146,20 +144,94 @@
   </ul>
   <p>This is a hospital guideline. <strong>It does not set ambulance timings.</strong> Ambulance crews
   should follow their own service's guidance.</p>
-  <p>The <a href="https://www.imperial.ac.uk/news/265319/people-with-sickle-cell-disorder-face/">2025
-  study</a> found about 0.5 specialist nurses for every 100 patients with sickle cell disorder, against
-  2 for cystic fibrosis. It also suggests that some people prefer to manage severe pain at home after
-  poor experiences of hospital. Admissions miss those crises.</p>
+</section>
+
+<section class="column" id="pain-relief">
+  <h2>Many hospitals miss the 30-minute standard</h2>
+  <p>There is no national figure. But since 2023, reviewers from the
+  <a href="https://haemoglobin.org.uk/home/quality/peer-review-2024‑25/">UK Forum for Haemoglobin
+  Disorders</a> have visited hospitals with specialist sickle cell teams, and their reports often quote the
+  hospital's own check on pain relief. I searched all 28 published reports and found 31
+  results that could be compared, from 22 NHS trusts.</p>
+  <p>In <strong>16 of the 31</strong>, half of patients or fewer got pain relief
+  within 30 minutes. In 9, it was a quarter or fewer. Only 4 were above
+  three-quarters.</p>
+</section>
+<figure class="wide">
+  <figcaption><strong>Share of patients given pain relief within 30 minutes</strong>
+    <span>Each dot is one hospital check, from reviews in 2023 to 2025</span></figcaption>
+  <div class="with-note">
+    <div id="audits" class="chart"></div>
+    <aside>
+      <h3>This is not a league table</h3>
+      <ul>
+        <li>Each hospital checked its own records, in its own way.</li>
+        <li>Some checks cover ten patients or fewer, or a single month.</li>
+        <li>Most reports give no date for the check. The oldest is from 2018, and care may have changed
+        since.</li>
+        <li>I left out four results that were unfinished, too broad, or that reviewers questioned.</li>
+      </ul>
+    </aside>
+  </div>
+  <div id="audits-table"></div>
+</figure>
+<section class="column after-figure">
+  <p>Results can improve quickly. At North Middlesex, the share of adults treated in time rose from
+  40% to 68% during 2024. Reviewers were told that specialist nurses coming to
+  the emergency department had made the difference.</p>
+</section>
+
+<section class="column" id="direct">
+  <h2>Going straight to a specialist unit can be faster</h2>
+  <p>Some hospitals let people with sickle cell disorder skip the emergency department and go straight to
+  staff who know the condition. Three reviews give figures for both routes.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Pain relief within 30 minutes</th><th>Specialist unit or ward</th><th>Emergency department</th></tr></thead>
+    <tbody>
+      <tr><td>Sandwell and West Birmingham, adults</td><td>98%</td><td>38%</td></tr>
+      <tr><td>Imperial College Healthcare, adults</td><td>Over 90%</td><td>80% to 100%</td></tr>
+      <tr><td>Sheffield Children's, 2018</td><td>47%</td><td>83%</td></tr>
+    </tbody>
+  </table></div>
+  <p>It does not always work. In Sheffield the ward was slower, which reviewers linked to fewer doctors out
+  of hours. The routes may also see different patients, so the table does not prove which is better.</p>
+  <p><strong>For ambulance crews:</strong> Imperial has an agreement with London Ambulance Service, so
+  crews can take suitable patients straight to its unit. Ask whether your area has something similar.</p>
+</section>
+
+<section class="column" id="before-hospital">
+  <h2>What people want from ambulance care</h2>
+  <p>London Ambulance Service attends about 5,700 calls a year from people with sickle cell
+  disorder. It treats a crisis as Category 2, like a suspected heart attack or stroke, with a target average
+  response of 18 minutes.</p>
+  <p>In 2024 the service asked the
+  <a href="https://www.sicklecellsociety.org/wp-content/uploads/2026/06/Sickle-cell-London-Ambulance-Service-report-final.pdf">Sickle
+  Cell Society</a> to find out how that care feels. It heard from 53 people, including
+  patients, families and nurses. Many described good care, and what made it good:</p>
+  <ul>
+    <li>crews who listened, and were open about what they did not know</li>
+    <li>the right pain relief for them</li>
+    <li>a chair or stretcher, and being kept warm</li>
+    <li>a say in which hospital they went to</li>
+    <li>a full handover to hospital staff</li>
+  </ul>
+  <p>Others had been asked to walk, faced long questions while in severe pain, or were not believed. Some
+  now take a taxi instead of calling 999. These are personal accounts from one city, not a survey.</p>
 </section>
 
 <section class="column">
   <h2>What the public data cannot tell us</h2>
   <ul>
-    <li><strong>Whether pain relief came within 30 minutes.</strong> The files hold no treatment times.</li>
+    <li><strong>How long people wait across England.</strong> The admission files hold no treatment times,
+    and separate hospital checks cannot be added up.</li>
+    <li><strong>How quickly ambulance crews give pain relief.</strong> I found no published figures for
+    recent years.</li>
+    <li><strong>Crises managed at home.</strong> The
+    <a href="https://www.imperial.ac.uk/news/265319/people-with-sickle-cell-disorder-face/">2025 study</a>
+    suggests some people stay home in severe pain after poor experiences of hospital.</li>
     <li><strong>How many people were admitted,</strong> or how often each person was.</li>
     <li><strong>Ethnicity.</strong> NHS England publishes ethnic group and diagnosis in separate tables,
     so these files cannot show admissions for sickle cell disorder by ethnic group.</li>
-    <li><strong>What happened before hospital,</strong> including 999 calls and ambulance care.</li>
     <li><strong>Why admissions rose.</strong> More people living with the condition, more treatment and
     better recording could all play a part.</li>
   </ul>
@@ -177,6 +249,9 @@
     <p>Published study: <a href="https://nhsrho.org/wp-content/uploads/2025/06/SICKLE-CELL-COMPARATIVE-REPORT-.pdf">Sickle
     cell comparative review to inform policy</a>, June 2025, pages 15, 16 and 36. What a crisis is:
     <a href="https://www.nhs.uk/conditions/sickle-cell-disease/">NHS website</a>.</p>
+    <p>Pain relief: 28 hospital reviews by the UK Forum for Haemoglobin Disorders, visited October 2023 to
+    September 2025. The table under the chart links each figure to its page. I read the figures by hand, and
+    a script checks each one against the original report.</p>
     <p>Contains information from NHS England, licensed under the
     <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government
     Licence v3.0</a>. Code, data and tests:

@@ -1,7 +1,7 @@
 // Draws the charts from data.js, which ingest/build.py writes.
 "use strict";
 
-const { trend, index, age, deprivation } = window.STORY;
+const { trend, index, age, deprivation, audits } = window.STORY;
 const count = d3.format(",");
 const share = (value) => `${Math.round(value * 100)}%`;
 const startOf = (row) => Number(row.year.slice(0, 4));
@@ -121,6 +121,63 @@ function columns({ width, rows, group, groups, code, axis }) {
   });
 }
 
+// One dot per hospital check, stacked in four wide bands.
+const BANDS = ["0 to 25%", "26 to 50%", "51 to 75%", "Over 75%"];
+const GROUPS = ["Adults", "Children", "Both or not stated"];
+function dots(width) {
+  const cell = width / BANDS.length;
+  const step = Math.min(24, (cell - 12) / 4);
+  const across = 4;
+  const heading = 30;
+  let top = 0;
+  const tops = GROUPS.map((group) => {
+    const start = top;
+    const most = d3.max(BANDS, (_, i) => audits.filter((d) => d.patients === group && d.band === i + 1).length);
+    top += heading + Math.ceil(most / across) * step + 34;
+    return start;
+  });
+  const placed = GROUPS.flatMap((group, g) => BANDS.flatMap((_, b) =>
+    audits.filter((d) => d.patients === group && d.band === b + 1).map((d, i) => ({
+      ...d,
+      x: b * cell + step / 2 + (i % across) * step,
+      y: tops[g] + heading + step / 2 + Math.floor(i / across) * step,
+    }))));
+  const totals = GROUPS.flatMap((group, g) => BANDS.map((_, b) => {
+    const cellDots = placed.filter((d) => d.patients === group && d.band === b + 1);
+    return { x: b * cell, y: (d3.max(cellDots, (d) => d.y) ?? tops[g] + heading - step / 2) + step / 2 + 11, n: cellDots.length };
+  }));
+  return Plot.plot({
+    width,
+    height: top + 26,
+    margin: 0,
+    marginTop: 26,
+    style: STYLE,
+    x: { type: "identity", axis: null },
+    y: { type: "identity", axis: null },
+    marks: [
+      Plot.text(BANDS.map((name, i) => ({ name, x: i * cell })), {
+        x: "x", y: 10, text: "name", textAnchor: "start", fill: "var(--ink-2)",
+      }),
+      Plot.ruleY(tops, { y: (d) => d + 24, x1: 0, x2: width, stroke: "var(--rule)" }),
+      Plot.text(GROUPS.map((name, i) => ({ name, y: tops[i] + 38 })), {
+        x: 0, y: "y", text: "name", textAnchor: "start", fill: "var(--ink)", fontWeight: 600,
+      }),
+      Plot.dot(placed, {
+        x: "x", y: (d) => d.y + 24, r: step / 2 - 2, fill: "var(--emergency)",
+      }),
+      Plot.text(totals.filter((d) => d.n), {
+        x: "x", y: (d) => d.y + 24, dx: 2, text: (d) => String(d.n), textAnchor: "start", fill: "var(--ink)",
+      }),
+      Plot.tip(placed, Plot.pointer({
+        x: "x", y: (d) => d.y + 24, ...TIP, maxRadius: 30, lineWidth: 18,
+        title: (d) => [
+          `${d.shown}  in time`, d.trust, ...(d.period === "Not stated" ? [] : [d.period]), ...(d.note ? [d.note] : []),
+        ].join("\n"),
+      })),
+    ],
+  });
+}
+
 // The same figures as a table, for screen readers and anyone who prefers one.
 function table(id, headings, rows) {
   const details = document.createElement("details");
@@ -139,7 +196,7 @@ function table(id, headings, rows) {
   const body = element.createTBody();
   for (const row of rows) {
     const line = body.insertRow();
-    for (const value of row) line.insertCell().textContent = value;
+    for (const value of row) line.insertCell().append(value);
   }
   details.append(summary, scroll);
   document.getElementById(id).append(details);
@@ -226,4 +283,20 @@ table(
       share(byCode(deprivation, "D57")[i].share), share(d.share),
     ]),
   ],
+);
+
+const inBands = (group) => BANDS.map((name, i) =>
+  `${audits.filter((d) => d.patients === group && d.band === i + 1).length} at ${name}`).join(", ");
+draw("audits", [], "bars",
+  `Dot chart. ${GROUPS.map((group) => `${group}: ${inBands(group)}`).join(". ")}.`, dots);
+table(
+  "audits-table",
+  ["Trust", "Patients", "In time", "Date of check", "Note", "Source"],
+  audits.map((d) => {
+    const link = document.createElement("a");
+    link.href = d.source;
+    link.textContent = `Page ${d.source.split("=")[1]}`;
+    link.setAttribute("aria-label", `${d.trust} review, page ${d.source.split("=")[1]}`);
+    return [d.trust, d.patients, d.shown, d.period, d.note, link];
+  }),
 );

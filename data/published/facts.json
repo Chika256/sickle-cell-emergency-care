@@ -39,5 +39,22 @@
   "crisis_mean_age": "32",
   "all_mean_age": "55",
   "deprived_share": "58%",
-  "deprived_share_all": "32%"
+  "deprived_share_all": "32%",
+  "reviews": "28",
+  "audits": "31",
+  "audit_trusts": "22",
+  "audits_quarter": "9",
+  "audits_half": "16",
+  "audits_over_75": "4",
+  "improved_from": "40%",
+  "improved_to": "68%",
+  "sandwell_direct": "98%",
+  "sandwell_ed": "38%",
+  "imperial_direct": "Over 90%",
+  "imperial_ed": "80% to 100%",
+  "sheffield_ward": "47%",
+  "sheffield_ed": "83%",
+  "ambulance_calls": "5,700",
+  "ambulance_people": "53",
+  "ambulance_target": "18"
 }
